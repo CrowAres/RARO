@@ -1,0 +1,205 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RARO! — o jogo diário da resposta rara</title>
+<meta name="alldle-verify" content="o-4CPQu2xhRrbXFL8vrr3b4BQrQZ_Era">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27 font-weight=%27900%27 fill=%27%23f59e0b%27%3EO%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7f2e7;background-image:radial-gradient(#e7ddc8 1px,transparent 1px);background-size:22px 22px;color:#1d2b23;display:flex;justify-content:center}
+main{width:min(560px,100%);padding:24px 18px 60px;text-align:center}
+.sub{color:#6b7a6f;margin:4px 0 20px}
+.card{background:#fff;border:1px solid #e8e0d0;box-shadow:0 10px 30px rgba(29,43,35,.08);border-radius:4px;padding:20px;border-top:4px solid #14532d;text-align:center}
+.tema{font-size:22px;font-weight:700;line-height:1.3}
+.meta{color:#7a8a7f;font-size:14px;margin:8px 0 16px}
+input{user-select:text;width:100%;padding:14px;font-size:18px;border-radius:3px;border:2px solid #d9e2d5;background:#fdfbf7;color:#1d2b23;text-align:center}
+button{width:100%;margin-top:12px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:3px;background:#14532d;letter-spacing:.4px;color:#fff;cursor:pointer}
+button.sec{background:#eef2ea;color:#1d2b23}
+button.voltar{width:auto;padding:8px 16px;margin:0 0 12px;font-size:15px}
+.bar{height:8px;background:#e8e0d0;border-radius:99px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;background:#f59e0b;transition:width .3s}
+.pts{font-size:40px;font-weight:800}
+.lista div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0e9da;text-align:left}
+small{color:#8a9a8f}.hub{display:grid;gap:12px;margin:18px 0}
+.hub button{text-align:left;padding:18px 20px;border-radius:4px;border-left:5px solid #f59e0b}
+.feed{font-size:20px;font-weight:800;margin:14px 0}
+#folha{position:fixed;inset:0;background:rgba(20,40,28,.45);display:none;align-items:flex-end;justify-content:center;z-index:9;opacity:0;transition:opacity .55s ease}
+#folha.aberta{display:flex;opacity:1}
+#folha .painel{background:#fff;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 22px 30px;transform:translateY(40px);transition:transform .65s cubic-bezier(.16,.84,.3,1);text-align:center}
+#folha.aberta .painel{transform:translateY(0)}
+.alca{width:44px;height:5px;border-radius:99px;background:#ddd3bd;margin:2px auto 16px}
+@media(min-width:900px){main{width:min(720px,100%);padding-top:48px}.hub{grid-template-columns:1fr 1fr}.hub button:first-child{grid-column:1/-1}}
+</style><meta name="description" content="RARO! é o jogo diário brasileiro da resposta rara: sete temas do Brasil por dia, uma resposta por tema. Quanto mais rara a resposta, mais pontos. Grátis, sem cadastro, direto no navegador.">
+<meta name="keywords" content="jogo diário, jogo brasileiro, jogo de adivinhar, resposta rara, jogo grátis, desafio diário, cultura brasileira">
+<link rel="canonical" href="https://raro-jogo.crowares.workers.dev/">
+<meta property="og:title" content="RARO! — o jogo diário da resposta rara">
+<meta property="og:description" content="Sete temas brasileiros por dia. Quanto mais rara a resposta, mais pontos. Joga aí!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raro-jogo.crowares.workers.dev/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"RARO!","description":"Jogo diário brasileiro da resposta rara: sete temas por dia, quanto mais rara a resposta, mais pontos.","url":"https://raro-jogo.crowares.workers.dev/","inLanguage":"pt-BR","genre":"Trivia","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+</head><body><main>
+<div style="padding:22px 0 8px">
+<svg width="320" height="100" viewBox="0 0 320 100" role="img" aria-label="RARO!" style="display:block;margin:0 auto">
+<text x="160" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="76" font-weight="900" letter-spacing="3" fill="#14532d">RAR<tspan fill="#f59e0b">O</tspan><tspan fill="#14532d">!</tspan></text>
+<circle cx="238" cy="46" r="7" fill="#faf6ef"/></svg>
+<div class="sub">o jogo diário da resposta rara</div></div>
+
+<div id="hub" class="hub">
+<button onclick="abrir('dia')">▶ Jogo do dia<br><small style="color:#d7e8dc;font-weight:400">Sete temas. Um por dia, o mesmo pra todo mundo.</small></button>
+<button class="sec" onclick="abrir('album')">🏅 Meu álbum<br><small style="font-weight:400">Selos e títulos conquistados.</small></button>
+<button class="sec" onclick="abrir('arquivo')">🗂 Arquivo<br><small style="font-weight:400">Os jogos dos dias passados.</small></button>
+<button class="sec" onclick="abrir('treino')">∞ Treino livre<br><small style="font-weight:400">Pratique sem valer o placar do dia.</small></button>
+<button class="sec" onclick="abrir('stats')">📊 Minhas estatísticas<br><small style="font-weight:400">Sequência, média e melhor placar.</small></button>
+<button class="sec" onclick="abrir('sugestao')">💬 Mandar sugestão<br><small style="font-weight:400">Ideia de tema, modo ou melhoria.</small></button>
+<button class="sec" onclick="abrir('como')">? Como jogar<br><small style="font-weight:400">Regras em 20 segundos.</small></button>
+</div>
+<div id="app" class="card" style="display:none"></div>
+<p><small id="rodape">Volte amanhã para um novo jogo.</small></p>
+</main>
+<div id="folha" onclick="if(event.target===this)fecharFolha()"><div class="painel"><div class="alca"></div><div id="folha-conteudo"></div></div></div>
+<script>
+let DIAS=[];
+const app=document.getElementById("app"),hub=document.getElementById("hub");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+let modo="dia",jogo=null,i=0,total=0,resultados=[],diaRef=null;
+const params=new URLSearchParams(location.search);
+const dueloPts=parseInt(params.get("duelo")||"0"),dueloNome=params.get("nome")||"Alguém";
+function voltar(){app.style.display="none";hub.style.display="grid"}
+function mostrar(html){hub.style.display="none";app.style.display="block";app.innerHTML='<button class="sec voltar" onclick="voltar()">← Voltar</button>'+html}
+function folha(html){const f=document.getElementById("folha");document.getElementById("folha-conteudo").innerHTML=html;f.classList.add("aberta")}
+function fecharFolha(){document.getElementById("folha").classList.remove("aberta")}
+function seedDe(d){return d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()}
+function abrir(m){
+ modo=m;
+ if(m==="album"){
+  const selos=JSON.parse(localStorage.getItem("raro-selos")||"[]");
+  const titulos=JSON.parse(localStorage.getItem("raro-titulos")||"[]");
+  folha(`<div class="tema">Meu álbum</div>
+  <p class="meta">${titulos.length?titulos.map(t=>"🏆 "+t).join("<br>"):"Nenhum título ainda — jogue e conquiste."}</p>
+  <div class="lista">${selos.length?selos.map(x=>`<div><span>🏅 ${x.nome}</span><b>${x.data}</b></div>`).join(""):'<div><span>Nenhum selo ainda.</span><b></b></div>'}</div>`);return}
+ if(m==="sugestao"){folha(`<div class="tema">Mandar sugestão</div><p class="meta">Tema novo, modo novo, melhoria — conta aí.</p><input id="sug-txt" placeholder="Sua sugestão..." style="text-align:left"><button onclick="enviarSugestao()">Enviar</button><p class="meta" id="sug-ok"></p>`);return}
+ if(m==="como"){folha(`<div class="tema">Como jogar</div><p>Para cada tema, digite <b>uma resposta válida</b>.</p><p>Resposta que todo mundo lembra vale pouco. Resposta rara vale muito.</p><p>Sete temas por dia, um jogo por dia, o mesmo pra todo mundo. Compartilhe o placar sem revelar as respostas.</p>`);return}
+ if(m==="stats"){
+  const st=JSON.parse(localStorage.getItem("raro-stats")||'{"jogos":0,"soma":0,"melhor":0}');
+  const seq=JSON.parse(localStorage.getItem("raro-streak")||'{"n":0}');
+  folha(`<div class="tema">Minhas estatísticas</div><div class="lista">
+  <div><span>Jogos concluídos</span><b>${st.jogos}</b></div>
+  <div><span>Sequência atual</span><b>${seq.n} dia(s)</b></div>
+  <div><span>Média de pontos</span><b>${st.jogos?Math.round(st.soma/st.jogos):0}</b></div>
+  <div><span>Melhor placar</span><b>${st.melhor}</b></div></div>`);return}
+ if(m==="arquivo"){
+  let botoes="";
+  for(let k=1;k<=7;k++){const d=new Date(Date.now()-k*864e5);
+   botoes+=`<button class="sec" onclick="fecharFolha();comecar('arquivo',${k})">Jogo de ${d.toLocaleDateString("pt-BR")}</button>`}
+  folha(`<div class="tema">Arquivo</div><p class="meta">Jogue os dias passados. Não vale pra sequência.</p>${botoes}`);return}
+ comecar(m,0);
+}
+async function comecar(m,atras){
+ modo=m;diaRef=m==='treino'?new Date(Date.now()-Math.floor(Math.random()*23)*864e5):new Date(Date.now()-atras*864e5);
+ i=0;total=0;resultados=[];
+ mostrar('<p class="meta">Carregando o jogo...</p>');
+ jogo=await fetch("/dia?seed="+seedDe(diaRef)).then(r=>r.json()).catch(()=>null);
+ if(!jogo){mostrar('<p class="meta">Não consegui carregar. Tenta de novo.</p>');return}
+ if(m==="dia"){
+  const chave="raro-"+diaRef.toISOString().slice(0,10);
+  const salvo=localStorage.getItem(chave);
+  if(salvo){fim(JSON.parse(salvo),true);return}
+ }
+ tela();
+}
+function tela(){
+ if(i>=jogo.length){encerrar();return}
+ const [tema,...resps]=jogo[i];
+ mostrar(`<div class="meta">${modo==="treino"?"Treino livre":modo==="arquivo"?"Arquivo":"Jogo do dia"} · tema ${i+1} de ${jogo.length} · placar ${total}</div>
+ <div class="bar"><i style="width:${i/jogo.length*100}%"></i></div>
+ <div class="tema">${tema}</div>
+ <p class="meta">Quanto menos gente lembrar da sua resposta, mais pontos.</p>
+ <input id="in" autocomplete="off" placeholder="Sua resposta..." onkeydown="if(event.key==='Enter')responder()">
+ <button onclick="responder()">Responder</button>
+ <button class="sec" onclick="pular()">Pular (0 pontos)</button>`);
+ document.getElementById("in").focus();
+}
+function responder(){
+ const v=document.getElementById("in").value.trim();if(!v){document.getElementById("in").focus();return}const [tema,...resps]=jogo[i];
+ const achou=resps.find(r=>norm(r[0])===norm(v));
+ let pts=achou?achou[1]:0;
+ const usadas=JSON.parse(localStorage.getItem("raro-usadas")||"{}");
+ let repetiu=false;if(achou&&resultados.some(x=>norm(x[1])===norm(achou[0])))repetiu=true;
+ if(achou&&(usadas[norm(achou[0])]||repetiu)){pts=Math.floor(pts/2);repetiu=true}
+ if(achou){usadas[norm(achou[0])]=new Date().toISOString().slice(0,10);localStorage.setItem("raro-usadas",JSON.stringify(usadas));
+  fetch("/resposta",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema,resposta:norm(achou[0])})}).catch(()=>{});
+  if(pts>=70){const selos=JSON.parse(localStorage.getItem("raro-selos")||"[]");
+   const nome="Resposta rara em "+tema;
+   if(!selos.find(x=>x.nome===nome)){selos.push({nome,data:new Date().toLocaleDateString("pt-BR")});localStorage.setItem("raro-selos",JSON.stringify(selos))}}
+ }
+ total+=pts;
+ resultados.push([tema,achou?achou[0]:v.replace(/</g,"&lt;")||"—",pts]);
+ const rara=resps.reduce((a,b)=>b[1]>a[1]?b:a);
+ mostrar(`<div class="feed">${achou?(pts>=60?"Resposta rara! 🔥":pts>=30?"Boa, pouco lembrada.":"Valeu, mas todo mundo lembra."):"Essa não está na base — 0 pontos."}${repetiu?"<br><small>Você já usou essa antes — vale metade.</small>":""}</div>
+ <div class="pts">+${pts}</div>
+ <p class="meta">Uma resposta que valia ${rara[1]}: <b>${rara[0]}</b></p>
+ <button onclick="i++;tela()">${i+1>=jogo.length?"Ver placar":"Próximo tema"}</button>`);
+}
+function pular(){resultados.push([jogo[i][0],"—",0]);i++;tela()}
+function encerrar(){
+ const r={total,resultados};
+ if(modo==="dia"){
+  localStorage.setItem("raro-"+diaRef.toISOString().slice(0,10),JSON.stringify(r));
+  let st=JSON.parse(localStorage.getItem("raro-streak")||'{"n":0,"ultimo":""}');
+  const ontem=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  st.n=(st.ultimo===ontem?st.n+1:1);st.ultimo=diaRef.toISOString().slice(0,10);
+  localStorage.setItem("raro-streak",JSON.stringify(st));
+  let stats=JSON.parse(localStorage.getItem("raro-stats")||'{"jogos":0,"soma":0,"melhor":0}');
+  stats.jogos++;stats.soma+=total;stats.melhor=Math.max(stats.melhor,total);
+  localStorage.setItem("raro-stats",JSON.stringify(stats));
+ }
+ fetch("/ping",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({evento:"terminou",modo,pontos:total})}).catch(()=>{});const titulos=[];
+ if(total>=400)titulos.push("Memória de elefante");
+ else if(total>=300)titulos.push("Caçador de raridades");
+ else if(total>=200)titulos.push("Conhecedor do Brasil");
+ if(titulos.length){const antigos=JSON.parse(localStorage.getItem("raro-titulos")||"[]");localStorage.setItem("raro-titulos",JSON.stringify([...new Set([...antigos,...titulos])]))}
+ fim(r,false);
+}
+function fim(r,jaJogou){
+ const seq=JSON.parse(localStorage.getItem("raro-streak")||'{"n":1}');
+ const meiaNoite=new Date();meiaNoite.setHours(24,0,0,0);
+ const faltam=Math.max(0,meiaNoite-Date.now());
+ const h=Math.floor(faltam/36e5),min=Math.floor(faltam%36e5/6e4);
+ mostrar(`<div class="meta">${modo==="treino"?"Treino concluído":modo==="arquivo"?"Arquivo concluído":jaJogou?"Você já jogou hoje":"Jogo concluído"}${modo==="dia"?" · sequência de "+seq.n+" dia(s)":""}</div>
+ <div class="pts">${r.total} pontos</div>
+ <div class="lista">${r.resultados.map(x=>`<div><span>${x[1]}</span><b>${x[2]}</b></div>`).join("")}</div>
+ ${modo==="dia"?`<p class="meta">Próximo jogo em ${h}h ${min}min</p>`:""}
+ ${dueloPts?`<p class="meta">${dueloNome} fez ${dueloPts}. ${r.total>dueloPts?"Você venceu o duelo! 🏆":r.total===dueloPts?"Empate!":"Ele venceu dessa vez."}</p>`:""}
+ <button onclick="compartilhar(${r.total})">Compartilhar placar</button>
+ <button class="sec" onclick="desafiar(${r.total})">⚔ Desafiar alguém</button>
+ <button class="sec" onclick="abrir('treino')">Treinar mais</button>`);
+}
+async function enviarSugestao(){
+ const t=document.getElementById("sug-txt").value.trim();if(!t)return;
+ await fetch("/sugestao",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({texto:t})});
+ document.getElementById("sug-ok").textContent="Recebido. Obrigado!";
+ document.getElementById("sug-txt").value="";
+}
+async function desafiar(total){
+ const nome=(await modalSite("Seu apelido pro desafio:",true))||"Alguém";
+ const link=location.origin+"/?duelo="+total+"&nome="+encodeURIComponent(nome);
+ const txt=`⚔ ${nome} fez ${total} pontos no RARO! de hoje e te desafiou. Consegue mais? ${link}`;
+ if(navigator.share){try{await navigator.share({text:txt})}catch(e){}}
+ else{await navigator.clipboard.writeText(txt);modalSite("Desafio copiado! Cola no grupo.",false)}
+}
+async function compartilhar(total){
+ const txt=`RARO! Fiz ${total} pontos no jogo de hoje. Quanto mais rara a resposta, mais vale. Consegue mais? https://raro-jogo.crowares.workers.dev/`;
+ if(navigator.share){try{await navigator.share({text:txt})}catch(e){}}
+ else{await navigator.clipboard.writeText(txt);modalSite("Placar copiado!",false)}
+}
+fetch("/ping",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({evento:"abriu"})}).catch(()=>{});
+</script><div id="modal" style="display:none;position:fixed;inset:0;background:rgba(31,41,35,.55);z-index:50;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fdfbf5;border-top:4px solid #f59e0b;border-radius:10px;padding:26px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)">
+<div style="font-family:Georgia,serif;font-size:21px;color:#14532d;margin-bottom:14px" id="modalTitulo"></div>
+<input id="modalInput" style="display:none;width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8d2c2;border-radius:6px;font-size:16px;text-align:center;background:#fff;margin-bottom:16px">
+<div style="display:flex;gap:10px;justify-content:center">
+<button id="modalCancelar" style="flex:1;padding:12px;border:1px solid #d8d2c2;background:#f3efe4;border-radius:6px;font-size:15px;color:#4b554d">Cancelar</button>
+<button id="modalOk" style="flex:1;padding:12px;border:none;background:#14532d;border-radius:6px;font-size:15px;color:#fff;font-weight:bold">OK</button>
+</div></div></div>
+<script>
+function modalSite(titulo,comInput){return new Promise(res=>{const m=document.getElementById('modal'),inp=document.getElementById('modalInput');document.getElementById('modalTitulo').textContent=titulo;inp.style.display=comInput?'block':'none';document.getElementById('modalCancelar').style.display=comInput?'block':'none';inp.value='';m.style.display='flex';if(comInput)setTimeout(()=>inp.focus(),50);const fechar=v=>{m.style.display='none';res(v)};document.getElementById('modalOk').onclick=()=>fechar(comInput?inp.value:true);document.getElementById('modalCancelar').onclick=()=>fechar(null);inp.onkeydown=e=>{if(e.key==='Enter')fechar(inp.value)}})}
+</script>
+</body></html>
