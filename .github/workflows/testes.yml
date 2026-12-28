@@ -1,0 +1,13 @@
+name: Testes
+on: [push, pull_request]
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir arquivos do jogo
+        run: |
+          test -f index.html
+          grep -q "RARO" index.html
+          python3 -c "import json; d=json.load(open('dados-jogo.json')); print(len(d),'dias')"
+          
